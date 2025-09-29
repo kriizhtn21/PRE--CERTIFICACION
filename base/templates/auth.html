@@ -1,0 +1,109 @@
+{#
+    auth.html
+    Página principal con login y opción de registro.
+    - Diseño por secciones: hero minimalista + dos columnas (login/registro)
+    - Mensajes flash estilizados acorde al tema oscuro
+    #}
+    {% extends 'base.html' %}
+    {% block title %}Gestor de Viajes | Acceso Seguro{% endblock %}
+    {% block content %}
+    <section class="py-4">
+    <div class="container">
+    <div class="text-center mb-4">
+    <h1 class="fw-semibold" style="letter-spacing:0.3px;">Plataforma Profesional de Gestión de Viajes</h1>
+    <p class="text-muted">Accede para planificar, administrar y compartir viajes con tu equipo.</p>
+    </div>
+    
+    <div class="row g-4">
+    <div class="col-lg-6">
+    <div class="card p-3 h-100">
+    <div class="card-body">
+    <h2 class="h4 mb-3">Iniciar sesión</h2>
+    {% with messages = get_flashed_messages(category_filter=['login']) %}
+    {% if messages %}
+    <div class="alert alert-danger" role="alert">
+    {% for message in messages %}{{ message }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <form action="/usuarios/procesar_login" method="post" class="needs-validation" novalidate id="form-login">
+    <div class="mb-3">
+    <label for="login-email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="login-email" name="email" required>
+    </div>
+    <div class="mb-3">
+    <label for="login-password" class="form-label">Contraseña</label>
+    <input type="password" class="form-control" id="login-password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Ingresar</button>
+    </form>
+    </div>
+    </div>
+    </div>
+    
+    <div class="col-lg-6">
+    <div class="card p-3 h-100">
+    <div class="card-body">
+    <h2 class="h4 mb-3">¿Aún no tienes cuenta? Crea una</h2>
+    {% with messages = get_flashed_messages(category_filter=['registro']) %}
+    {% if messages %}
+    <div class="alert alert-danger" role="alert">
+    {% for message in messages %}{{ message }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <form action="/usuarios/procesar_registro" method="post" class="needs-validation" novalidate id="form-registro">
+    <div class="row g-3">
+    <div class="col-md-6">
+    <label for="reg-nombre" class="form-label">Nombre</label>
+    <input type="text" class="form-control" id="reg-nombre" name="nombre" required>
+    </div>
+    <div class="col-md-6">
+    <label for="reg-apellido" class="form-label">Apellido</label>
+    <input type="text" class="form-control" id="reg-apellido" name="apellido" required>
+    </div>
+    <div class="col-12">
+    <label for="reg-email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="reg-email" name="email" required>
+    </div>
+    <div class="col-md-6">
+    <label for="reg-password" class="form-label">Contraseña</label>
+    <input type="password" class="form-control" id="reg-password" name="password" required>
+    </div>
+    <div class="col-md-6">
+    <label for="reg-confirm" class="form-label">Confirmar Contraseña</label>
+    <input type="password" class="form-control" id="reg-confirm" name="confirm_password" required>
+    </div>
+    <div class="col-12">
+    <button type="submit" class="btn btn-success">Crear cuenta</button>
+    </div>
+    </div>
+    </form>
+    </div>
+    </div>
+    </div>
+    
+    </div>
+    </section>
+    {% block scripts %}
+    <script>
+    (function() {
+      const toNormalizedEmail = (value) => (value || '').trim().toLowerCase();
+      const loginForm = document.getElementById('form-login');
+      const registroForm = document.getElementById('form-registro');
+      if (loginForm) {
+        loginForm.addEventListener('submit', function() {
+          const input = document.getElementById('login-email');
+          if (input && input.value) input.value = toNormalizedEmail(input.value);
+        });
+      }
+      if (registroForm) {
+        registroForm.addEventListener('submit', function() {
+          const input = document.getElementById('reg-email');
+          if (input && input.value) input.value = toNormalizedEmail(input.value);
+        });
+      }
+    })();
+    </script>
+    {% endblock %}
+    {% endblock %}

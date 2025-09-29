@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Detalle del viaje{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h1 class="mb-2">{{ viaje.viaje }}</h1>
+  <p class="text-muted">Autor: {{ viaje.autor }} | Inicio: {{ viaje.fecha_inicio or '-' }} | Fin: {{ viaje.fecha_fin or '-' }}</p>
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Descripción</h5>
+      <p class="card-text">{{ viaje.descripcion or 'Sin descripción.' }}</p>
+      <a href="/viajes" class="btn btn-secondary">Volver</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

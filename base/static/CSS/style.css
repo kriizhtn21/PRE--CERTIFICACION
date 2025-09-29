@@ -1,0 +1,158 @@
+/* styles.css - Estilos personalizados para Citas Famosas (Tema oscuro minimalista) */
+
+:root {
+    --bg-0: #ffffff;      /* fondo blanco */
+    --bg-1: #f7f8fa;      /* gris muy claro */
+    --bg-2: #eef1f5;      /* gris claro paneles */
+    --text-0: #0f172a;    /* casi negro */
+    --text-1: #334155;    /* gris azulado */
+    --muted: #64748b;     /* gris medio */
+    --border: #d1d5db;    /* borde claro */
+    --accent: #0ea5e9;    /* azul elegante */
+    --accent-2: #94a3b8;  /* gris botones secundarios */
+    --danger: #ef4444;    /* rojo */
+    --warning: #f59e0b;   /* ámbar */
+    --success: #10b981;   /* verde */
+  }
+  
+  html, body {
+    background-color: var(--bg-0);
+    color: var(--text-0);
+    font-family: 'Inter', 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Tipografías y encabezados */
+  h1, h2, h3 {
+    color: var(--text-0);
+    letter-spacing: 0.2px;
+  }
+  
+  p, li, label, input, textarea, th, td {
+    color: var(--text-1);
+  }
+  
+  /* Navbar */
+  .navbar {
+    background: var(--bg-1) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .brand-text { color: var(--text-0); }
+  .brand-mark { font-size: 1.1rem; }
+  .nav-link {
+    color: var(--text-1) !important;
+  }
+  .nav-link:hover {
+    color: var(--text-0) !important;
+  }
+  .navbar .btn-outline-primary {
+    --bs-btn-color: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent);
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-hover-color: #fff;
+  }
+  
+  /* Contenedor principal */
+  .container, .container-fluid {
+    color: var(--text-0);
+  }
+  
+  /* Footer */
+  footer {
+    background: var(--bg-1);
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  
+  /* Cards (por si se usan en otras vistas) */
+  .card {
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  }
+  .card .card-body {
+    color: var(--text-1);
+  }
+  
+  /* Tablas */
+  .table {
+    --bs-table-bg: #fff;
+    --bs-table-striped-bg: var(--bg-1);
+    --bs-table-striped-color: var(--text-1);
+    --bs-table-color: var(--text-1);
+    --bs-table-border-color: var(--border);
+    border-color: var(--border);
+  }
+  .table thead th {
+    color: var(--text-0);
+    border-bottom: 1px solid var(--border);
+  }
+  .table tbody tr:hover {
+    background-color: var(--bg-2);
+  }
+  
+  /* Formularios */
+  .form-label { color: var(--text-1); }
+  .form-control {
+    background: var(--bg-2);
+    color: var(--text-0);
+    border-color: var(--border);
+  }
+  .form-control:focus {
+    background: var(--bg-2);
+    color: var(--text-0);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(79,140,255,0.15);
+  }
+  
+  /* Botones */
+  .btn { margin-right: 6px; }
+  .btn-primary {
+    background-image: linear-gradient(135deg, var(--accent), #6366f1);
+    border-color: transparent;
+  }
+  .btn-outline-secondary {
+    color: var(--text-1);
+    border-color: var(--accent-2);
+  }
+  .btn-outline-secondary:hover {
+    color: var(--text-0);
+    background-color: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+  .btn-warning {
+    background-color: var(--warning);
+    border-color: var(--warning);
+    color: #121212;
+  }
+  .btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+  }
+  .btn-success {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: #0d0f14;
+  }
+  
+  /* Alerts */
+  .alert-success {
+    background: rgba(73, 209, 154, 0.1);
+    border-color: rgba(73, 209, 154, 0.35);
+    color: var(--success);
+  }
+  .alert-danger {
+    background: rgba(255, 92, 112, 0.1);
+    border-color: rgba(255, 92, 112, 0.35);
+    color: var(--danger);
+  }
+  
+  /* Utilidades */
+  .border-secondary-subtle { border-color: var(--border) !important; }
+  .text-muted { color: var(--muted) !important; }
